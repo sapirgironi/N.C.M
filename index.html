@@ -51,6 +51,18 @@
       background-color: var(--ncm-gold-soft);
       box-shadow: 0 0 0 3px rgba(53, 42, 74, 0.12);
     }
+    .insurance-card {
+      position: relative;
+    }
+    .insurance-card .check-badge {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.16s ease;
+    }
+    .insurance-card.selected .check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
     .insurance-card.selected .icon-wrap {
       background-color: var(--ncm-primary);
       color: var(--ncm-gold);
@@ -156,7 +168,7 @@
           </div>
           <div class="text-sm space-y-0.5">
             <p class="font-semibold text-[#352a4a]">יצירת קשר ישירה</p>
-            <p class="text-[#58698c] text-xs">א׳ עד ה׳, בין 08:30 ל־18:00</p>
+            <p class="text-[#58698c] text-xs">א׳ עד ה׳, בין 09:00 ל־16:00</p>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-xs font-medium">
               <a href="tel:0523425266" class="text-[#352a4a] hover:underline" dir="ltr">052-3425266</a>
               <span class="text-[#a7b6d3]">|</span>
@@ -174,14 +186,15 @@
         <div id="formContainer" class="p-5 sm:p-8">
           <div class="mb-6">
             <h2 class="text-xl font-bold text-[#352a4a] mb-1">איזה ביטוח מעניין אתכם?</h2>
-            <p class="text-sm text-[#58698c]">בחרו תחום ביטוח, מלאו פרטים ושלחו ישירות בוואטסאפ או במייל</p>
+            <p class="text-sm text-[#58698c]">אפשר לבחור תחום אחד או יותר, למלא פרטים ולשלוח ישירות בוואטסאפ או במייל</p>
           </div>
 
           <form id="leadForm" novalidate class="space-y-6">
             <!-- Insurance Type Cards -->
             <div>
-              <div id="insuranceTypesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div id="insuranceTypesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <button type="button" data-type="ביטוח רכב" class="insurance-card selected flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="car" class="w-5 h-5"></i>
                   </div>
@@ -189,20 +202,23 @@
                 </button>
 
                 <button type="button" data-type="ביטוח דירה" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="home" class="w-5 h-5"></i>
                   </div>
                   <span class="text-sm font-semibold text-[#352a4a]">ביטוח דירה</span>
                 </button>
 
-                <button type="button" data-type="ביטוח בריאות" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                <button type="button" data-type="ביטוח בריאות / מחלות קשות" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="heart-pulse" class="w-5 h-5"></i>
                   </div>
-                  <span class="text-sm font-semibold text-[#352a4a]">ביטוח בריאות</span>
+                  <span class="text-xs sm:text-sm font-semibold text-[#352a4a] leading-tight">ביטוח בריאות / מחלות קשות</span>
                 </button>
 
                 <button type="button" data-type="ביטוח חיים" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="users" class="w-5 h-5"></i>
                   </div>
@@ -210,6 +226,7 @@
                 </button>
 
                 <button type="button" data-type="נסיעות לחו״ל" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="plane" class="w-5 h-5"></i>
                   </div>
@@ -217,13 +234,33 @@
                 </button>
 
                 <button type="button" data-type="ביטוח עסק" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
                   <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
                     <i data-lucide="briefcase" class="w-5 h-5"></i>
                   </div>
                   <span class="text-sm font-semibold text-[#352a4a]">ביטוח עסק</span>
                 </button>
+
+                <button type="button" data-type="ביטוח תאונות אישיות" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
+                  <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-xs sm:text-sm font-semibold text-[#352a4a] leading-tight">ביטוח תאונות אישיות</span>
+                </button>
+
+                <button type="button" data-type="פנסיה, השתלמות ופיננסים" class="insurance-card flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white text-center cursor-pointer">
+                  <span class="check-badge absolute top-2 left-2 w-5 h-5 rounded-full bg-[#352a4a] text-[#e5d9b3] flex items-center justify-center"><i data-lucide="check" class="w-3 h-3"></i></span>
+                  <div class="icon-wrap w-9 h-9 rounded-lg flex items-center justify-center">
+                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-xs sm:text-sm font-semibold text-[#352a4a] leading-tight">פנסיה, השתלמות ופיננסים</span>
+                </button>
               </div>
-              <input type="hidden" id="selectedInsuranceType" value="ביטוח רכב">
+              <div class="flex items-center justify-between mt-2">
+                <p id="selectedCountLabel" class="text-xs font-medium text-[#58698c]">נבחר תחום אחד</p>
+                <p id="insuranceTypesError" class="text-xs text-red-600 hidden"></p>
+              </div>
             </div>
 
             <!-- Dynamic Conditional Fields -->
@@ -256,14 +293,21 @@
               </div>
 
               <div>
+                <label for="birthDate" class="block text-sm font-medium text-[#352a4a] mb-1.5">
+                  תאריך לידה <span class="text-slate-400 font-normal">(אופציונלי)</span>
+                </label>
+                <input type="date" id="birthDate" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#261e36] transition">
+              </div>
+
+              <div class="sm:col-span-2">
                 <label for="contactTime" class="block text-sm font-medium text-[#352a4a] mb-1.5">
                   זמן נוח לחזרה
                 </label>
                 <select id="contactTime" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#261e36] transition">
-                  <option value="בכל שעה">בכל שעה</option>
-                  <option value="בוקר (08:30 עד 12:00)">בוקר (08:30 עד 12:00)</option>
-                  <option value="צהריים (12:00 עד 15:00)">צהריים (12:00 עד 15:00)</option>
-                  <option value="אחר הצהריים (15:00 עד 18:00)">אחר הצהריים (15:00 עד 18:00)</option>
+                  <option value="בכל שעה (09:00 עד 16:00)">בכל שעה (09:00 עד 16:00)</option>
+                  <option value="בוקר (09:00 עד 12:00)">בוקר (09:00 עד 12:00)</option>
+                  <option value="צהריים (12:00 עד 14:00)">צהריים (12:00 עד 14:00)</option>
+                  <option value="אחר הצהריים (14:00 עד 16:00)">אחר הצהריים (14:00 עד 16:00)</option>
                 </select>
               </div>
             </div>
@@ -306,12 +350,16 @@
 
         <!-- Ready-to-send confirmation view -->
         <div id="successContainer" class="hidden p-8 sm:p-10 text-center fade-in">
-          <div class="w-16 h-16 rounded-full bg-[#faf7ee] border-2 border-[#e5d9b3] text-[#352a4a] flex items-center justify-center mx-auto mb-4">
-            <i data-lucide="check" class="w-8 h-8"></i>
+          <div class="w-28 h-28 mx-auto mb-4 rounded-2xl overflow-hidden bg-[#352a4a] border-2 border-[#e5d9b3] shadow-md">
+            <img src="data:image/jpeg;base64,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O/tRRsaI2u8Q0fS6ZOLypyoOD8fp738yKd73O75SCjhk0rxWqcB6RDeyyM+PK+nfzD/Qb9y17K5nyjmoUFwv+L4XTSh77bG+5VrWnfkklAZE0+/kDnfB4VM1l4RCUMJHNzuyKmsgiIvZMYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQE38PutlNh4ixnI62egsYrm3K13qnj7Waw3ADl7drPx4XtJZLH+M0k9+62VYbl7MntVM6pbTR1k0PPvSSiakq2EfhaaXukid5e03fleAR10zKQdLdes20dl2xy8OjoHSdpJa6xgnpHu+l2bvZd+UwtPvXgcQ4WsT6dN2kZoTy6M2sYppvjGC3G71uPWSks092eyStFEzs2SuZzcruQeq0+s72QN9+qyZri1wI7wdwoQ4Vdf7lxAYpebhdLPSWmqtdXHSuNFK90c3NHz82zurdu7bcqb2N53tbvtuQN1xFeFSlUcKvrL2mymmrojKn4cdP6SknoorGIrVUyGWqtscrmQVjy4uJqOUh843O/LI5zB4NXj678QOL8OeKMpIo6Wa+mDktePUoDA0bbNc9rfwcI+wu7mg94qzrPx2Z9NfL3j+PU1Di0FHWT0ZrIAaircI5HM5g9/qsJ5d+jdxv3qqtzudZerhUV9wq566uqHl81TUyGSSR3m5xJJPxXTYbhNWs1PFS06XMMqiWkT6snya5ZlkVxvl5qnVt0uE7qionf3ve7yHgB0AHgAB4Ly0Rdekoqy2NYIiKQEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBSBo1opfta7/AFFDaTDRUFFGJ7hdqvf0eji67F23VzjseVg6nY9wBKwADcgLaLwU4TSYrw9Y9UshaKu9l92qZNurnOeWxj81jG7favK4li3g6OeO70ReEczsV+dwMRQ0DpGWvMrjGBuKuKot1PPJ+UyikdzbeTXSNefEA9FX7VHR6o0/oqG9UFxbkGK180lNBc2QOp5IaiP8JS1MDvWgnb13YSQdiQStvJG4UBZnw/ZXcczzCvsF5xRmP5LU0twqbPkdjdcGNq4ouQzNbzBoc7vJ237lzuF4tUz/AJr0+/HX4GaVNcjV6ZYx3yMHxcFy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" alt="לוגו N.C.M העוגן שלכם בעולם הביטוח" class="w-full h-full object-contain">
           </div>
-          <h2 class="text-2xl font-bold text-[#352a4a] mb-2">ההודעה מוכנה לשליחה</h2>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef2f8] text-[#352a4a] text-xs font-semibold mb-3">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#16a34a]"></i>
+            N.C.M, העוגן שלכם בעולם הביטוח
+          </span>
+          <h2 class="text-2xl font-bold text-[#352a4a] mb-2">תודה, הפרטים שלך נקלטו בהצלחה</h2>
           <p class="text-sm text-[#58698c] max-w-md mx-auto mb-5">
-            פתחנו עבורך הודעה מסודרת עם כל הפרטים. אם החלון לא נפתח אוטומטית, אפשר ללחוץ שוב על הכפתור המתאים למטה.
+            ההודעה שלך הוכנה עם כל הפרטים ונפתחה לשליחה ישירה לנטלי. אם החלון לא נפתח אוטומטית, אפשר ללחוץ שוב על הכפתור המתאים למטה.
           </p>
 
           <div id="summaryCard" class="max-w-md mx-auto rounded-xl bg-[#faf7ee] border border-[#e5d9b3] p-4 text-right text-sm space-y-2 mb-5"></div>
@@ -401,9 +449,9 @@
           </div>
         </div>
       `,
-      'ביטוח בריאות': `
+      'ביטוח בריאות / מחלות קשות': `
         <p class="text-xs font-semibold text-[#352a4a] mb-3">פרטים קצרים על הכיסוי המבוקש (אופציונלי)</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="dyn_insuredCount" class="block text-xs font-medium text-[#352a4a] mb-1">עבור מי הביטוח?</label>
             <select id="dyn_insuredCount" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
@@ -420,6 +468,13 @@
               <option value="לא בטוח/ה">לא בטוח/ה</option>
             </select>
           </div>
+          <div>
+            <label for="dyn_healthSmoker" class="block text-xs font-medium text-[#352a4a] mb-1">מעשן/ת?</label>
+            <select id="dyn_healthSmoker" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="לא מעשן/ת">לא מעשן/ת</option>
+              <option value="מעשן/ת">מעשן/ת</option>
+            </select>
+          </div>
         </div>
       `,
       'ביטוח חיים': `
@@ -434,10 +489,10 @@
             </select>
           </div>
           <div>
-            <label for="dyn_smoker" class="block text-xs font-medium text-[#352a4a] mb-1">עישון בשנתיים האחרונות</label>
+            <label for="dyn_smoker" class="block text-xs font-medium text-[#352a4a] mb-1">מעשן/ת? (בשנתיים האחרונות)</label>
             <select id="dyn_smoker" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-              <option value="לא">לא</option>
-              <option value="כן">כן</option>
+              <option value="לא מעשן/ת">לא מעשן/ת</option>
+              <option value="מעשן/ת">מעשן/ת</option>
             </select>
           </div>
         </div>
@@ -452,6 +507,46 @@
           <div>
             <label for="dyn_travelers" class="block text-xs font-medium text-[#352a4a] mb-1">מספר נוסעים</label>
             <input type="number" id="dyn_travelers" min="1" max="20" value="1" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          </div>
+        </div>
+      `,
+      'פנסיה, השתלמות ופיננסים': `
+        <p class="text-xs font-semibold text-[#352a4a] mb-3">פרטים קצרים על פנסיה, השתלמות ופיננסים (אופציונלי)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="dyn_pensionTopic" class="block text-xs font-medium text-[#352a4a] mb-1">מה מעניין לבדוק?</label>
+            <select id="dyn_pensionTopic" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="הכל (פנסיה, השתלמות ופיננסים)">הכל (פנסיה, השתלמות ופיננסים)</option>
+              <option value="קרן פנסיה">קרן פנסיה</option>
+              <option value="קרן השתלמות">קרן השתלמות</option>
+              <option value="פיננסים / קופת גמל להשקעה / חיסכון">פיננסים / קופת גמל להשקעה / חיסכון</option>
+              <option value="בדיקת דמי ניהול ומסלולים">בדיקת דמי ניהול ומסלולים</option>
+            </select>
+          </div>
+          <div>
+            <label for="dyn_empStatus" class="block text-xs font-medium text-[#352a4a] mb-1">סטטוס תעסוקתי</label>
+            <select id="dyn_empStatus" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="שכיר/ה">שכיר/ה</option>
+              <option value="עצמאי/ת">עצמאי/ת</option>
+              <option value="שכיר/ה ועצמאי/ת">שכיר/ה ועצמאי/ת</option>
+            </select>
+          </div>
+        </div>
+      `,
+      'ביטוח תאונות אישיות': `
+        <p class="text-xs font-semibold text-[#352a4a] mb-3">פרטים קצרים לביטוח תאונות אישיות (אופציונלי)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="dyn_accCount" class="block text-xs font-medium text-[#352a4a] mb-1">עבור מי הביטוח?</label>
+            <select id="dyn_accCount" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="יחיד">יחיד</option>
+              <option value="זוג">זוג</option>
+              <option value="משפחה">משפחה</option>
+            </select>
+          </div>
+          <div>
+            <label for="dyn_occupation" class="block text-xs font-medium text-[#352a4a] mb-1">תחום עיסוק עיקרי</label>
+            <input type="text" id="dyn_occupation" placeholder="לדוגמה משרדי, פיזי, עצמאי/ת" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
           </div>
         </div>
       `,
@@ -475,7 +570,21 @@
     };
 
     const dynamicFields = document.getElementById('dynamicFields');
-    const selectedTypeInput = document.getElementById('selectedInsuranceType');
+    const selectedTypes = new Set(['ביטוח רכב']);
+    const selectedCountLabel = document.getElementById('selectedCountLabel');
+    const insuranceTypesError = document.getElementById('insuranceTypesError');
+    const dynamicFieldState = {};
+
+    function updateSelectedCountLabel() {
+      const n = selectedTypes.size;
+      if (n === 0) {
+        selectedCountLabel.textContent = 'לא נבחרו תחומים';
+      } else if (n === 1) {
+        selectedCountLabel.textContent = 'נבחר תחום אחד';
+      } else {
+        selectedCountLabel.textContent = `נבחרו ${n} תחומים`;
+      }
+    }
     const formContainer = document.getElementById('formContainer');
     const successContainer = document.getElementById('successContainer');
     const summaryCard = document.getElementById('summaryCard');
@@ -495,22 +604,54 @@
       window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
-    function renderDynamicFields(type) {
-      dynamicFields.innerHTML = dynamicFieldConfigs[type] || '';
+    function snapshotDynamicFieldValues() {
+      dynamicFields.querySelectorAll('input, select').forEach(el => {
+        dynamicFieldState[el.id] = el.value;
+      });
+    }
+
+    function renderDynamicFields() {
+      snapshotDynamicFieldValues();
+      if (selectedTypes.size === 0) {
+        dynamicFields.innerHTML = '<p class="text-xs text-[#58698c] text-center py-1">בחרו תחום ביטוח אחד או יותר למעלה כדי להציג שאלות מותאמות</p>';
+        return;
+      }
+      const sections = [];
+      selectedTypes.forEach(type => {
+        const tpl = dynamicFieldConfigs[type];
+        if (!tpl) return;
+        sections.push(`<div class="pt-3 first:pt-0 border-t first:border-t-0 border-[#a7b6d3]/40"><div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-2 rounded-full bg-[#352a4a] text-[#e5d9b3] text-[11px] font-semibold">${escapeHtml(type)}</div>${tpl}</div>`);
+      });
+      dynamicFields.innerHTML = `<div class="space-y-4">${sections.join('')}</div>`;
+      dynamicFields.querySelectorAll('input, select').forEach(el => {
+        if (Object.prototype.hasOwnProperty.call(dynamicFieldState, el.id)) {
+          el.value = dynamicFieldState[el.id];
+        }
+      });
       dynamicFields.classList.remove('fade-in');
       void dynamicFields.offsetWidth;
       dynamicFields.classList.add('fade-in');
     }
 
     function collectDynamicDetails() {
-      const details = [];
-      dynamicFields.querySelectorAll('input, select').forEach(el => {
-        const val = el.value.trim();
-        if (!val) return;
-        const label = dynamicFields.querySelector(`label[for="${el.id}"]`);
-        details.push(`${label ? label.textContent.trim() : el.id}: ${val}`);
+      const grouped = [];
+      selectedTypes.forEach(type => {
+        const tplWrap = Array.from(dynamicFields.children[0]?.children || []).find(div =>
+          div.textContent.includes(type) && div.querySelector('input, select')
+        );
+        if (!tplWrap) return;
+        const pairs = [];
+        tplWrap.querySelectorAll('input, select').forEach(el => {
+          const val = el.value.trim();
+          if (!val) return;
+          const label = tplWrap.querySelector(`label[for="${el.id}"]`);
+          pairs.push(`${label ? label.textContent.trim() : el.id}: ${val}`);
+        });
+        if (pairs.length > 0) {
+          grouped.push(`${type} (${pairs.join(', ')})`);
+        }
       });
-      return details.join(' | ');
+      return grouped.join(' | ');
     }
 
     function normalizePhone(raw) {
@@ -544,11 +685,16 @@
     function formatMessage(lead) {
       const lines = [
         `פנייה חדשה ל־N.C.M`,
-        `סוג ביטוח: ${lead.insuranceType}`,
+        `תחומים שנבחרו: ${lead.insuranceTypes.join(', ')}`,
         `שם מלא: ${lead.fullName}`,
         `טלפון: ${lead.phone}`
       ];
       if (lead.email) lines.push(`אימייל: ${lead.email}`);
+      if (lead.birthDate) {
+        const parts = lead.birthDate.split('-');
+        const hebDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : lead.birthDate;
+        lines.push(`תאריך לידה: ${hebDate}`);
+      }
       lines.push(`זמן נוח לחזרה: ${lead.contactTime}`);
       if (lead.extraDetails) lines.push(`פרטים נוספים: ${lead.extraDetails}`);
       if (lead.notes) lines.push(`הערות: ${lead.notes}`);
@@ -560,12 +706,20 @@
       const fullName = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
+      const birthDate = document.getElementById('birthDate').value;
       const contactTime = document.getElementById('contactTime').value;
       const notes = document.getElementById('notes').value.trim();
       const consent = document.getElementById('consent').checked;
-      const insuranceType = selectedTypeInput.value;
+      const insuranceTypes = Array.from(selectedTypes);
+      insuranceTypesError.classList.add('hidden');
+      insuranceTypesError.textContent = '';
 
       let valid = true;
+      if (insuranceTypes.length === 0) {
+        insuranceTypesError.textContent = 'נא לבחור לפחות תחום ביטוח אחד';
+        insuranceTypesError.classList.remove('hidden');
+        valid = false;
+      }
       if (fullName.length < 2) { setFieldError('fullName', 'נא להזין שם מלא'); valid = false; }
       if (!isValidIsraeliPhone(phone)) { setFieldError('phone', 'נא להזין מספר טלפון ישראלי תקין, לדוגמה 050-1234567'); valid = false; }
       if (email && !isValidEmail(email)) { setFieldError('email', 'כתובת האימייל אינה תקינה'); valid = false; }
@@ -573,11 +727,12 @@
       if (!valid) return null;
 
       return {
-        insuranceType,
+        insuranceTypes,
         extraDetails: collectDynamicDetails(),
         fullName,
         phone,
         email,
+        birthDate,
         contactTime,
         notes
       };
@@ -585,10 +740,11 @@
 
     function showReadyState(lead, waUrl, mailUrl) {
       summaryCard.innerHTML = `
-        <div class="flex justify-between gap-2"><span class="text-[#58698c]">סוג ביטוח</span><span class="font-semibold text-[#352a4a]">${escapeHtml(lead.insuranceType)}</span></div>
+        <div class="flex justify-between gap-2"><span class="text-[#58698c] shrink-0">תחומים</span><span class="font-semibold text-[#352a4a] text-left">${escapeHtml(lead.insuranceTypes.join(', '))}</span></div>
         <div class="flex justify-between gap-2"><span class="text-[#58698c]">שם מלא</span><span class="font-medium text-[#261e36]">${escapeHtml(lead.fullName)}</span></div>
         <div class="flex justify-between gap-2"><span class="text-[#58698c]">טלפון</span><span class="font-medium text-[#261e36]" dir="ltr">${escapeHtml(lead.phone)}</span></div>
         ${lead.email ? `<div class="flex justify-between gap-2"><span class="text-[#58698c]">אימייל</span><span class="font-medium text-[#261e36]" dir="ltr">${escapeHtml(lead.email)}</span></div>` : ''}
+        ${lead.birthDate ? `<div class="flex justify-between gap-2"><span class="text-[#58698c]">תאריך לידה</span><span class="font-medium text-[#261e36]" dir="ltr">${escapeHtml(lead.birthDate.split('-').reverse().join('/'))}</span></div>` : ''}
         <div class="flex justify-between gap-2"><span class="text-[#58698c]">זמן מועדף</span><span class="font-medium text-[#261e36]">${escapeHtml(lead.contactTime)}</span></div>
         ${lead.extraDetails ? `<div class="pt-2 border-t border-[#e5d9b3] text-xs text-[#58698c]">${escapeHtml(lead.extraDetails)}</div>` : ''}
       `;
@@ -604,7 +760,8 @@
       if (!lead) return;
       const msg = formatMessage(lead);
       const waUrl = `https://wa.me/${NCM_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      const subject = `פנייה חדשה לביטוח (${lead.insuranceType}) - ${lead.fullName}`;
+      const subjectLabel = lead.insuranceTypes.length === 1 ? lead.insuranceTypes[0] : `${lead.insuranceTypes.length} תחומים`;
+      const subject = `פנייה חדשה לביטוח (${subjectLabel}) - ${lead.fullName}`;
       const mailUrl = `mailto:${NCM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
 
       showReadyState(lead, waUrl, mailUrl);
@@ -635,14 +792,20 @@
       document.body.removeChild(ta);
     }
 
-    // Bindings
+    // Bindings (multi-select toggle)
     document.querySelectorAll('#insuranceTypesGrid .insurance-card').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#insuranceTypesGrid .insurance-card').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
         const type = btn.getAttribute('data-type');
-        selectedTypeInput.value = type;
-        renderDynamicFields(type);
+        if (selectedTypes.has(type)) {
+          selectedTypes.delete(type);
+          btn.classList.remove('selected');
+        } else {
+          selectedTypes.add(type);
+          btn.classList.add('selected');
+        }
+        insuranceTypesError.classList.add('hidden');
+        updateSelectedCountLabel();
+        renderDynamicFields();
       });
     });
 
@@ -679,7 +842,8 @@
     });
 
     // Init
-    renderDynamicFields('ביטוח רכב');
+    updateSelectedCountLabel();
+    renderDynamicFields();
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
