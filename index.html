@@ -459,7 +459,7 @@
       `,
       'ביטוח בריאות / מחלות קשות': `
         <p class="text-xs font-semibold text-[#352a4a] mb-3">פרטים קצרים על הכיסוי המבוקש (אופציונלי)</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div>
             <label for="dyn_insuredCount" class="block text-xs font-medium text-[#352a4a] mb-1">עבור מי הביטוח?</label>
             <select id="dyn_insuredCount" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
@@ -481,6 +481,23 @@
             <select id="dyn_healthSmoker" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="לא מעשן/ת">לא מעשן/ת</option>
               <option value="מעשן/ת">מעשן/ת</option>
+            </select>
+          </div>
+          <div>
+            <label for="dyn_hmo" class="block text-xs font-medium text-[#352a4a] mb-1">קופת חולים</label>
+            <select id="dyn_hmo" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="כללית">כללית</option>
+              <option value="מכבי">מכבי</option>
+              <option value="מאוחדת">מאוחדת</option>
+              <option value="לאומית">לאומית</option>
+            </select>
+          </div>
+          <div class="sm:col-span-1 lg:col-span-2">
+            <label for="dyn_shaban" class="block text-xs font-medium text-[#352a4a] mb-1">האם יש כיסוי שב״ן (ביטוח משלים בקופת החולים)?</label>
+            <select id="dyn_shaban" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="כן">כן</option>
+              <option value="לא">לא</option>
+              <option value="לא בטוח/ה">לא בטוח/ה</option>
             </select>
           </div>
         </div>
